@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Ver Usuario - CRUD Flask{% endblock %}
+
+{% block content %}
+<h2>Detalles del Usuario</h2>
+
+<div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
+    <p><strong>ID:</strong> {{ usuario.id }}</p>
+    <p><strong>Email:</strong> {{ usuario.email }}</p>
+    <p><strong>Nombre:</strong> {{ usuario.name }}</p>
+    <p><strong>Edad:</strong> {{ usuario.age }} años</p>
+    <p><strong>País:</strong> {{ usuario.country }}</p>
+</div>
+
+<div class="actions">
+    <a href="{{ url_for('editar_usuario', user_id=usuario.id) }}" class="btn btn-warning">✏️ Editar</a>
+    <a href="{{ url_for('eliminar_usuario', user_id=usuario.id) }}" 
+       class="btn btn-danger"
+       onclick="return confirm('¿Estás seguro de eliminar este usuario?')">🗑️ Eliminar</a>
+    <a href="{{ url_for('index') }}" class="btn btn-secondary">⬅️ Volver</a>
+</div>
+{% endblock %}

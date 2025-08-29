@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Lista de Usuarios - CRUD Flask{% endblock %}
+
+{% block content %}
+<div class="actions">
+    <a href="{{ url_for('crear_usuario') }}" class="btn btn-primary">➕ Crear Nuevo Usuario</a>
+</div>
+
+{% if usuarios %}
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Email</th>
+                <th>Nombre</th>
+                <th>Edad</th>
+                <th>País</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for usuario in data %}
+            <tr>
+                <td>{{ usuario.id }}</td>
+                <td>{{ usuario.email }}</td>
+                <td>{{ usuario.name }}</td>
+                <td>{{ usuario.age }}</td>
+                <td>{{ usuario.country }}</td>
+                <td>
+                    <a href="{{ url_for('ver_usuario', user_id=usuario.id) }}" class="btn btn-secondary">👁️ Ver</a>
+                    <a href="{{ url_for('editar_usuario', user_id=usuario.id) }}" class="btn btn-warning">✏️ Editar</a>
+                    <a href="{{ url_for('eliminar_usuario', user_id=usuario.id) }}" 
+                       class="btn btn-danger"
+                       onclick="return confirm('¿Estás seguro de eliminar este usuario?')">🗑️ Eliminar</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>No hay usuarios registrados. <a href="{{ url_for('crear_usuario') }}">Crear el primero</a></p>
+{% endif %}
+{% endblock %}
